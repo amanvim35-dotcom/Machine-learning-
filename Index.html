@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Bootcamp: Zero to Advanced</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/dracula.min.css">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 { color: #8be9fd; font-weight: 700; text-transform: none; }
+        .reveal h1 { font-size: 2.5em; text-shadow: 0 0 10px rgba(139, 233, 253, 0.3); }
+        .reveal h2 { border-bottom: 2px solid #6272a4; padding-bottom: 10px; font-size: 1.8em; }
+        .highlight-box { background: #282a36; border-left: 5px solid #ff79c6; padding: 15px; border-radius: 4px; text-align: left; margin: 15px 0; font-size: 0.8em; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; text-align: left; font-size: 0.7em; }
+        .badge { background: #bd93f9; color: #282a36; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 0.6em; vertical-align: middle; }
+        .day-badge { background: #ffb86c; color: #282a36; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.8em; }
+        ul { font-size: 0.8em; line-height: 1.5; }
+        ol { font-size: 0.8em; }
+        p { font-size: 0.8em; }
+        pre code { font-size: 0.7em !important; line-height: 1.4 !important; border-radius: 6px; }
+        .slide-footer { position: absolute; bottom: -40px; left: 0; width: 100%; font-size: 0.4em; color: #6272a4; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section data-background-gradient="linear-gradient(to bottom, #282a36, #111217)">
+                <h1>Machine Learning Bootcamp</h1>
+                <p style="color: #ff79c6; font-size: 1.2em; font-weight: bold;">Zero to Advanced Production in 2 Days</p>
+                <div style="margin-top: 50px;">
+                    <span class="day-badge">Day 1: Classical ML</span>
+                    <span class="day-badge" style="background: #8be9fd;">Day 2: Advanced & DL</span>
+                </div>
+                <p style="color: #6272a4; margin-top: 40px; font-size: 0.6em;">Use Left/Right Arrows to Navigate</p>
+            </section>
+
+            <section>
+                <h2>Course Philosophy & Strategy</h2>
+                <div class="highlight-box">
+                    <strong>The 80/20 Rule of Data Science:</strong> We omit deep theoretical mathematical proofs to maximize practical API fluency, production architectural intuition, and systemic implementation.
+                </div>
+                <div class="grid-2" style="font-size: 0.8em;">
+                    <div>
+                        <h3 style="color: #ffb86c; font-size: 1em;">What We Avoid:</h3>
+                        <ul>
+                            <li>Deriving cost functions manually.</li>
+                            <li>Building optimizers from scratch.</li>
+                            <li>Deep academic statistical theory.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #50fa7b; font-size: 1em;">What We Master:</h3>
+                        <ul>
+                            <li>Production-grade code architecture.</li>
+                            <li>Real-world dataset debugging.</li>
+                            <li>End-to-end model deployment.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slide-footer">Slide 2 of 30</div>
+            </section>
+
+            <section>
+                <h2><span class="badge">Day 1</span> 1. The ML Landscape</h2>
+                <p>Machine Learning shifts programming from explicit rules to pattern discovery.</p>
+                <div class="grid-3">
+                    <div style="background:#343746; padding:15px; border-radius:6px;">
+                        <h4 style="color:#ff79c6; margin:0 0 10px 0;">Supervised</h4>
+                        <p>Data has features ($X$) and explicit targets ($y$). Predictive modeling.</p>
+                        <strong>Apps:</strong> Fraud detection, Appraisal tools, Churn risk.
+                    </div>
+                    <div style="background:#343746; padding:15px; border-radius:6px;">
+                        <h4 style="color:#8be9fd; margin:0 0 10px 0;">Unsupervised</h4>
+                        <p>Data has features ($X$) but no target ($y$). Structure discovery.</p>
+                        <strong>Apps:</strong> Customer clustering, Anomaly patterns.
+                    </div>
+                    <div style="background:#343746; padding:15px; border-radius:6px;">
+                        <h4 style="color:#50fa7b; margin:0 0 10px 0;">Reinforcement</h4>
+                        <p>Agent learns via environmental rewards and penalties.</p>
+                        <strong>Apps:</strong> Robotics, Algorithmic trading, Gaming AI.
+                    </div>
+                </div>
+                <div class="slide-footer">Slide 3 of 30</div>
+            </section>
+
+            <section>
+                <h2>2. Environment & Toolkit</h2>
+                <p>We leverage Python's canonical numerical data stack built for rapid execution.</p>
+                <pre><code class="language-python"># Core import conventions for data science workflows
+import numpy as np         # Vectorized array math operations
+import pandas as pd        # Tabular data manipulation (DataFrames)
+import matplotlib.pyplot as plt  # Core visualization engine
+import seaborn as sns      # Advanced statistical visualization
+
+# Load configuration check
+print(f"Pandas Version: {pd.__version__}")</code></pre>
+                <div class="highlight-box" style="border-left-color: #50fa7b;">
+                    <strong>Execution Environment Note:</strong> We use Google Colab or Jupyter Notebooks to skip local C-library dependency compilation blockers.
+                </div>
+                <div class="slide-footer">Slide 4 of 30</div>
+            </section>
+
+            <section>
+                <h2>3. Data Ingestion & Inspection</h2>
+                <p>The critical first contact with any structured business dataset.</p>
+                <pre><code class="language-python"># Load structured data safely
+df = pd.read_csv("enterprise_customer_data.csv")
+
+# Immediate Structural Diagnostic Audits
+print(df.shape)       # Dimensions check (Rows, Columns)
+print(df.info())      # Evaluates memory footprint and data-types
+print(df.describe())  # Calculates structural statistics (Mean, Std, Min, Max)</code></pre>
+                <div class="highlight-box">
+                    <strong>Production Warning:</strong> Always explicitly monitor memory footprint (`df.info(memory_usage='deep')`) when processing production files over 1GB.
+                </div>
+                <div class="slide-footer">Slide 5 of 30</div>
+            </section>
+
+            <section>
+                <h2>4. Exploratory Data Analysis (EDA)</h2>
+                <p>Visualizing data configurations before feeding features into training loops.</p>
+                <pre><code class="language-python"># Distribution Profiling
+sns.histplot(data=df, x="annual_income", kde=True)
+plt.title("Income Target Feature Distribution Curve")
+plt.show()
+
+# Multi-Variable Correlation Audits
+plt.figure(figsize=(10, 8))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.title("Feature Multi-Collinearity Heatmap Matrix")
+plt.show()</code></pre>
+                <div class="slide-footer">Slide 6 of 30</div>
+            </section>
+
+            <section>
+                <h2>5. Handling Missing Data</h2>
+                <p>Algorithms will break if missing numeric components are passed directly into mathematical loops.</p>
+                <pre><code class="language-python"># Check for structural gaps
+print(df.isnull().sum())
+
+# Strategy A: Dropping Records (High data abundance setup)
+df_clean = df.dropna(subset=["critical_metric_column"])
+
+# Strategy B: Statistical Imputation (Strategic Data Filling)
+from sklearn.impute import SimpleImputer
+imputer = SimpleImputer(strategy="median") # Resilient to extreme outliers
+df["age"] = imputer.fit_transform(df[["age"]])</code></pre>
+                <div class="slide-footer">Slide 7 of 30</div>
+            </section>
+
+            <section>
+                <h2>6. Categorical Feature Encoding</h2>
+                <p>Converting string text variables into mathematical numerical structures.</p>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: #ff79c6;">Nominal (No Order)</h4>
+                        <p style="font-size: 0.75em;">One-Hot Encoding splits variables into binary columns. Prevents models from assuming an implicit numeric ranking.</p>
+                        <pre><code class="language-python"># Avoids dummy variable trap
+df = pd.get_dummies(
+    df, 
+    columns=["geo_region"], 
+    drop_first=True
+)</code></pre>
+                    </div>
+                    <div>
+                        <h4 style="color: #50fa7b;">Ordinal (Implicit Order)</h4>
+                        <p style="font-size: 0.75em;">Label/Ordinal Encoding maps values explicitly to ranked numerical dimensions.</p>
+                        <pre><code class="language-python">from sklearn.preprocessing import OrdinalEncoder
+encoder = OrdinalEncoder(
+    categories=[["Low", "Med", "High"]]
+)
+df[["risk"]] = encoder.fit_transform(df[["risk"]])</code></pre>
+                    </div>
+                </div>
+                <div class="slide-footer">Slide 8 of 30</div>
+            </section>
+
+            <section>
+                <h2>7. Feature Scaling</h2>
+                <p>Features with massive ranges (e.g., Salary) overpower small range metrics (e.g., Age) during gradient descent.</p>
+                <pre><code class="language-python">from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+# Standard Scaler: Centers mean to 0, unit variance to 1. Essential for linear/neural models.
+scaler = StandardScaler()
+df[["salary", "age"]] = scaler.fit_transform(df[["salary", "age"]])
+
+# MinMax Scaler: Compresses all raw measurements strictly between 0 and 1.
+minmax = MinMaxScaler()
+df[["normalized_score"]] = minmax.fit_transform(df[["normalized_score"]])</code></pre>
+                <div class="highlight-box" style="border-left-color: #ffb86c;">
+                    <strong>Design Constraint:</strong> Never fit your scaler on the entire dataset. Fit strictly on training subsets to eliminate data leakage risks.
+                </div>
+                <div class="slide-footer">Slide 9 of 30</div>
+            </section>
+
+            <section>
+                <h2>8. Linear Regression</h2>
+                <p>Predicting continuous numeric outcomes using linear optimization fields.</p>
+                <div class="highlight-box">
+                    <strong>Core Formula:</strong> $y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \dots + \beta_nx_n + \epsilon$
+                </div>
+                <pre><code class="language-python">from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+X = df[["square_feet", "bedrooms"]]
+y = df["house_price"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)</code></pre>
+                <div class="slide-footer">Slide 10 of 30</div>
+            </section>
+
+            <section>
+                <h2>9. Regression Metrics</h2>
+                <p>Quantifying error distances to understand model predictive performance.</p>
+                <div class="grid-3">
+                    <div style="background:#343746; padding:10px; border-radius:6px;">
+                        <h5 style="color:#ff79c6; margin:0;">Mean Absolute Error (MAE)</h5>
+                        <p style="font-size:0.85em;">Average absolute error distance. Direct and highly interpretable.</p>
+                    </div>
+                    <div style="background:#343746; padding:10px; border-radius:6px;">
+                        <h5 style="color:#8be9fd; margin:0;">Mean Squared Error (MSE)</h5>
+                        <p style="font-size:0
